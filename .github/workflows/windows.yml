@@ -19,6 +19,18 @@ jobs:
         run: cmake -S . -B build -A x64
       - name: Compile
         run: cmake --build build --config Release --parallel
+      - name: Check that no Visual C++ runtime DLL is needed
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $dumpbin = (Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe")[0].FullName
+          $files = Get-ChildItem build/StrymonDualControl_artefacts/Release -Recurse -File | Where-Object { $_.Extension -in ".exe", ".vst3" }
+          if ($files.Count -lt 2) { throw "expected a VST3 and an EXE" }
+          foreach ($f in $files) {
+            $deps = & $dumpbin /dependents $f.FullName | Select-String "\.dll"
+            Write-Host $f.Name; $deps | ForEach-Object { Write-Host $_ }
+            if ($deps -match "VCRUNTIME|MSVCP") { throw "$($f.Name) needs the Visual C++ runtime" }
+          }
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure --timeout 300
       - name: Package
