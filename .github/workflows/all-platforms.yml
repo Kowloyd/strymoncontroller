@@ -1,0 +1,64 @@
+# Manual only (Actions > all-platforms > Run workflow). Pushes build Windows, see windows.yml.
+name: all-platforms
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  core-sanitizers:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix: { flag: [SDC_SANITIZE, SDC_SANITIZE_THREAD] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DSDC_BUILD_PLUGIN=OFF -D${{ matrix.flag }}=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+
+  plugin:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, name: macOS-universal }
+          - { os: windows-2022, name: Windows-x64 }
+          - { os: ubuntu-22.04, name: Linux-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype6-dev libfontconfig1-dev xvfb
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel
+      - name: Tests
+        if: runner.os != 'Linux'
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Tests (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a ctest --test-dir build --output-on-failure
+      - name: Audio Unit validation
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build/StrymonDualControl_artefacts/Release/AU/Strymon Dual Control.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aumi Sdc1 Sdci
+          lipo -info "build/StrymonDualControl_artefacts/Release/Standalone/Strymon Dual Control.app/Contents/MacOS/Strymon Dual Control"
+      - name: Package
+        shell: bash
+        run: bash scripts/package.sh build ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.name }}", path: dist/* }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [core-sanitizers, plugin]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --title "$GITHUB_REF_NAME"
+        env: { GH_TOKEN: "${{ github.token }}" }

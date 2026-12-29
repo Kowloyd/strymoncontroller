@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "device": "timeline",
+  "prefix": "tl",
+  "name": "TimeLine",
+  "defaultChannel": 2,
+  "source": "Strymon TimeLine User Manual Rev F (pp. 7-25) and Mobile Rev H (pp. 38-39)",
+  "machineOrderNote": "CC19 value order is NOT documented. Machines are listed clockwise from the lower-left of the front panel; use the machine calibration setting to match your pedal.",
+  "machines": [
+    {
+      "id": "dtape",
+      "name": "dTape"
+    },
+    {
+      "id": "dbucket",
+      "name": "dBucket"
+    },
+    {
+      "id": "digital",
+      "name": "Digital"
+    },
+    {
+      "id": "dual",
+      "name": "Dual"
+    },
+    {
+      "id": "pattern",
+      "name": "Pattern"
+    },
+    {
+      "id": "reverse",
+      "name": "Reverse"
+    },
+    {
+      "id": "ice",
+      "name": "Ice"
+    },
+    {
+      "id": "duck",
+      "name": "Duck"
+    },
+    {
+      "id": "swell",
+      "name": "Swell"
+    },
+    {
+      "id": "trem",
+      "name": "Trem"
+    },
+    {
+      "id": "filter",
+      "name": "Filter"
+    },
+    {
+      "id": "lofi",
+      "name": "Lo-Fi"
+    }
+  ],
+  "presets": {
+    "count": 200,
+    "perBank": 2
+  },
+  "sendState": "Documented: GLOBLS > MIDIST (MIDI Send State) transmits the CC values of a preset when it is loaded.",
+  "parameters": [
+    {"id": "type", "name": "Type", "cc": 19, "min": 0, "max": 11, "type": "enumeration", "group": "machine", "role": "machine"},
+    {"id": "time", "name": "Time", "cc": 3, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "repeats", "name": "Repeats", "cc": 9, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "mix", "name": "Mix", "cc": 14, "min": 0, "max": 127, "type": "continuous", "group": "knob", "format": "percent"},
+    {"id": "filter", "name": "Filter", "cc": 15, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "grit", "name": "Grit", "cc": 16, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "speed", "name": "Speed", "cc": 17, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "depth", "name": "Depth", "cc": 18, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "tap_division", "name": "Tap Division", "cc": 21, "min": 0, "max": 4, "type": "enumeration", "group": "common", "labels": ["Quarter", "Dotted Eighth", "Eighth", "Triplet", "Sixteenth"], "default": 0},
+    {"id": "boost", "name": "Boost", "cc": 23, "min": 0, "max": 60, "type": "continuous", "group": "common", "format": "boost"},
+    {"id": "persist", "name": "Persist", "cc": 22, "min": 0, "max": 1, "type": "boolean", "group": "common"},
+    {"id": "exp_enable", "name": "Expression Enable", "cc": 60, "min": 0, "max": 1, "type": "boolean", "group": "common"},
+    {"id": "midi_clock", "name": "MIDI Clock", "cc": 63, "min": 0, "max": 1, "type": "boolean", "group": "common"},
+    {"id": "smear", "name": "Smear", "cc": 38, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "format": "off_steps", "machines": ["digital", "pattern", "reverse", "ice", "swell"]},
+    {"id": "high_pass", "name": "High Pass", "cc": 47, "min": 0, "max": 20, "type": "enumeration", "group": "machine_param", "labels": ["Off", "20 Hz", "40 Hz", "60 Hz", "80 Hz", "100 Hz", "120 Hz", "140 Hz", "160 Hz", "180 Hz", "200 Hz", "230 Hz", "260 Hz", "300 Hz", "350 Hz", "400 Hz", "500 Hz", "600 Hz", "700 Hz", "800 Hz", "900 Hz"], "interpolation": "linear", "machines": ["digital", "dual", "pattern", "reverse", "ice", "duck", "swell", "trem", "filter", "lofi"]},
+    {"id": "dtape_speed", "name": "Tape Speed", "cc": 58, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Fast", "Normal"], "machines": ["dtape"], "note": "Label order follows the parameter menu in the manual."},
+    {"id": "dtape_low_end", "name": "Low End Contour", "cc": 59, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["dtape"]},
+    {"id": "dbucket_range", "name": "Range", "cc": 45, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Single", "Double"], "machines": ["dbucket"]},
+    {"id": "digital_repeat_dynamics", "name": "Repeat Dynamics", "cc": 56, "min": 0, "max": 1, "type": "boolean", "group": "machine_param", "machines": ["digital"]},
+    {"id": "dual_time2", "name": "Time 2", "cc": 32, "min": 0, "max": 26, "type": "enumeration", "group": "machine_param", "labels": ["1/8", "1/7", "1/6", "1/5", "1/4", "1/3", "2/5", "1/2", "2/3", "3/4", "4/5", "5/6", "7/8", "1/1", "5/4", "4/3", "3/2", "5/3", "2/1", "5/2", "3/1", "7/2", "4/1", "5/1", "6/1", "7/1", "8/1"], "machines": ["dual"]},
+    {"id": "dual_repeats2", "name": "Repeats 2", "cc": 34, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "format": "track_steps", "machines": ["dual"]},
+    {"id": "dual_mix2", "name": "Mix 2", "cc": 33, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "format": "track_steps", "machines": ["dual"]},
+    {"id": "dual_config", "name": "Config", "cc": 36, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Series", "Parallel"], "machines": ["dual"]},
+    {"id": "pattern_pattern", "name": "Pattern", "cc": 39, "min": 0, "max": 15, "type": "enumeration", "group": "machine_param", "labels": ["Pattern 1", "Pattern 2", "Pattern 3", "Pattern 4", "Pattern 5", "Pattern 6", "Pattern 7", "Pattern 8", "Pattern 9", "Pattern 10", "Pattern 11", "Pattern 12", "Pattern 13", "Pattern 14", "Pattern 15", "Pattern 16"], "machines": ["pattern"]},
+    {"id": "swell_rise", "name": "Rise Time", "cc": 44, "min": 0, "max": 27, "type": "enumeration", "group": "machine_param", "labels": ["0.10 s", "0.15 s", "0.20 s", "0.25 s", "0.30 s", "0.40 s", "0.50 s", "0.60 s", "0.70 s", "0.80 s", "0.90 s", "1.00 s", "1.10 s", "1.20 s", "1.30 s", "1.40 s", "1.50 s", "1.60 s", "1.70 s", "1.80 s", "1.90 s", "2.00 s", "2.20 s", "2.40 s", "2.60 s", "2.80 s", "3.00 s", "4.00 s"], "interpolation": "linear", "machines": ["swell"]},
+    {"id": "trem_speed", "name": "Trem Speed", "cc": 61, "min": 0, "max": 34, "type": "discrete", "group": "machine_param", "format": "steps", "machines": ["trem"], "note": "Manual gives range 0-34 (35 steps) but prints only 34 ratios, so the step number is shown instead of a guessed ratio."},
+    {"id": "trem_depth", "name": "Trem Depth", "cc": 57, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "format": "off_steps", "machines": ["trem"]},
+    {"id": "trem_lfo", "name": "Trem LFO", "cc": 29, "min": 0, "max": 4, "type": "enumeration", "group": "machine_param", "labels": ["Triangle", "Square", "Sine", "Ramp", "Saw"], "machines": ["trem"]},
+    {"id": "filter_q", "name": "Filter Q", "cc": 40, "min": 0, "max": 11, "type": "enumeration", "group": "machine_param", "labels": ["0.5", "0.7", "1.0", "1.2", "1.5", "2.0", "2.5", "3.0", "4.0", "5.0", "7.0", "10.0"], "interpolation": "linear", "machines": ["filter"]},
+    {"id": "filter_lfo", "name": "Filter LFO", "cc": 28, "min": 0, "max": 10, "type": "enumeration", "group": "machine_param", "labels": ["+Triangle", "-Triangle", "-Square", "+Square", "+Sine", "-Sine", "Ramp", "Saw", "Random", "Down", "Up"], "machines": ["filter"]},
+    {"id": "filter_depth", "name": "Filter Depth", "cc": 41, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "format": "off_steps", "machines": ["filter"]},
+    {"id": "filter_speed", "name": "Filter Speed", "cc": 42, "min": 0, "max": 34, "type": "discrete", "group": "machine_param", "format": "steps", "machines": ["filter"], "note": "Manual gives range 0-34 (35 steps) but prints only 34 ratios, so the step number is shown instead of a guessed ratio."},
+    {"id": "filter_location", "name": "Filter Location", "cc": 43, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Pre", "Post"], "machines": ["filter"]},
+    {"id": "lofi_mix", "name": "Lo-Fi Mix", "cc": 51, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["lofi"]},
+    {"id": "lofi_vinyl", "name": "Vinyl", "cc": 52, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "machines": ["lofi"]},
+    {"id": "lofi_sample_rate", "name": "Sample Rate", "cc": 49, "min": 0, "max": 20, "type": "enumeration", "group": "machine_param", "labels": ["750 Hz", "1 kHz", "1.5 kHz", "2 kHz", "3 kHz", "4 kHz", "5 kHz", "6 kHz", "7 kHz", "8 kHz", "9 kHz", "10 kHz", "11 kHz", "12 kHz", "14 kHz", "16 kHz", "19 kHz", "24 kHz", "32 kHz", "48 kHz", "96 kHz"], "interpolation": "linear", "machines": ["lofi"]},
+    {"id": "lofi_bit_depth", "name": "Bit Depth", "cc": 50, "min": 0, "max": 20, "type": "enumeration", "group": "machine_param", "labels": ["4 bit", "4.5 bit", "5 bit", "5.5 bit", "6 bit", "6.5 bit", "7 bit", "7.5 bit", "8 bit", "9 bit", "10 bit", "11 bit", "12 bit", "13 bit", "14 bit", "15 bit", "16 bit", "18 bit", "20 bit", "24 bit", "32 bit"], "interpolation": "linear", "machines": ["lofi"]},
+    {"id": "lofi_filter", "name": "Lo-Fi Filter", "cc": 53, "min": 0, "max": 8, "type": "enumeration", "group": "machine_param", "labels": ["Off", "Vintage Amp", "Phonograph", "Clock Radio", "Bullhorn", "Plastic Megaphone", "Antique Earpiece", "Cell Phone", "Intercom"], "machines": ["lofi"]},
+    {"id": "ice_interval", "name": "Interval", "cc": 30, "min": 0, "max": 29, "type": "enumeration", "group": "machine_param", "labels": ["-Octave", "-Major 7th", "-Minor 7th", "-Major 6th", "-Minor 6th", "-Perfect 5th", "-Tritone", "-Perfect 4th", "-Major 3rd", "-Minor 3rd", "-Major 2nd", "-Minor 2nd", "-50 cents", "-25 cents", "+25 cents", "+50 cents", "+Minor 2nd", "+Major 2nd", "+Minor 3rd", "+Major 3rd", "+Perfect 4th", "+Tritone", "+Perfect 5th", "+Minor 6th", "+Major 6th", "+Minor 7th", "+Major 7th", "+Octave", "+Octave & 5th", "+2 Octaves"], "machines": ["ice"]},
+    {"id": "ice_slice", "name": "Slice", "cc": 46, "min": 0, "max": 2, "type": "enumeration", "group": "machine_param", "labels": ["Short", "Medium", "Long"], "machines": ["ice"]},
+    {"id": "ice_blend", "name": "Blend", "cc": 25, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["ice"]},
+    {"id": "duck_sensitivity", "name": "Sensitivity", "cc": 37, "min": 0, "max": 17, "type": "continuous", "group": "machine_param", "machines": ["duck"]},
+    {"id": "duck_release", "name": "Release", "cc": 55, "min": 0, "max": 20, "type": "enumeration", "group": "machine_param", "labels": ["0.01 s", "0.05 s", "0.10 s", "0.15 s", "0.20 s", "0.25 s", "0.30 s", "0.35 s", "0.40 s", "0.45 s", "0.50 s", "0.55 s", "0.60 s", "0.65 s", "0.70 s", "0.75 s", "0.80 s", "0.85 s", "0.90 s", "0.95 s", "1.00 s"], "interpolation": "linear", "machines": ["duck"]},
+    {"id": "duck_feedback", "name": "Feedback", "cc": 54, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Normal", "Gate"], "machines": ["duck"]},
+    {"id": "bypass", "name": "Engage", "cc": 102, "min": 0, "max": 1, "type": "boolean", "group": "performance", "on": 127, "transient": true, "note": "0 = bypassed, 127 = engaged"},
+    {"id": "infinite", "name": "Infinite Repeats", "cc": 97, "min": 0, "max": 1, "type": "boolean", "group": "performance", "on": 127, "transient": true},
+    {"id": "expression", "name": "Expression", "cc": 100, "min": 0, "max": 127, "type": "continuous", "group": "performance", "transient": true},
+    {"id": "looper_level", "name": "Looper Level", "cc": 98, "min": 0, "max": 127, "type": "continuous", "group": "looper", "transient": true}
+  ],
+  "commands": [
+    {"id": "footswitch_a", "name": "Footswitch A", "cc": 80, "gesture": "press", "group": "switch"},
+    {"id": "footswitch_b", "name": "Footswitch B", "cc": 82, "gesture": "press", "group": "switch"},
+    {"id": "footswitch_tap", "name": "Tap Footswitch", "cc": 81, "gesture": "press", "group": "switch"},
+    {"id": "remote_tap", "name": "Remote Tap", "cc": 93, "gesture": "trigger", "group": "switch"},
+    {"id": "phase_reset", "name": "Phase Reset", "cc": 125, "gesture": "trigger", "group": "switch"},
+    {"id": "looper_record", "name": "Record", "cc": 87, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_play", "name": "Play", "cc": 86, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_stop", "name": "Stop", "cc": 85, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_reverse", "name": "Reverse", "cc": 94, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_half_speed", "name": "Half Speed", "cc": 95, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_pre_post", "name": "Pre / Post", "cc": 96, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_undo", "name": "Undo", "cc": 89, "gesture": "trigger", "group": "looper"},
+    {"id": "looper_redo", "name": "Redo", "cc": 90, "gesture": "trigger", "group": "looper"}
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "device": "bigsky",
+  "prefix": "bs",
+  "name": "BigSky",
+  "defaultChannel": 3,
+  "source": "Strymon BigSky User Manual Rev D (pp. 7-23)",
+  "machineOrderNote": "CC19 value order is NOT documented. Machines are listed clockwise from the lower-left of the front panel; use the machine calibration setting to match your pedal.",
+  "machines": [
+    {
+      "id": "room",
+      "name": "Room"
+    },
+    {
+      "id": "hall",
+      "name": "Hall"
+    },
+    {
+      "id": "plate",
+      "name": "Plate"
+    },
+    {
+      "id": "spring",
+      "name": "Spring"
+    },
+    {
+      "id": "swell",
+      "name": "Swell"
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom"
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud"
+    },
+    {
+      "id": "chorale",
+      "name": "Chorale"
+    },
+    {
+      "id": "shimmer",
+      "name": "Shimmer"
+    },
+    {
+      "id": "magneto",
+      "name": "Magneto"
+    },
+    {
+      "id": "nonlinear",
+      "name": "Nonlinear"
+    },
+    {
+      "id": "reflections",
+      "name": "Reflections"
+    }
+  ],
+  "presets": {
+    "count": 300,
+    "perBank": 3
+  },
+  "sendState": "Not documented for BigSky (Rev D). Values become SYNCED only when the pedal itself transmits a CC.",
+  "parameters": [
+    {"id": "type", "name": "Type", "cc": 19, "min": 0, "max": 11, "type": "enumeration", "group": "machine", "role": "machine"},
+    {"id": "decay", "name": "Decay", "cc": 17, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "pre_delay", "name": "Pre-Delay", "cc": 18, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "mix", "name": "Mix", "cc": 15, "min": 0, "max": 127, "type": "continuous", "group": "knob", "format": "percent"},
+    {"id": "tone", "name": "Tone", "cc": 3, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "param1", "name": "Param 1", "cc": 9, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "param2", "name": "Param 2", "cc": 16, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "mod", "name": "Mod", "cc": 14, "min": 0, "max": 127, "type": "continuous", "group": "knob"},
+    {"id": "boost", "name": "Boost", "cc": 23, "min": 0, "max": 60, "type": "continuous", "group": "common", "format": "boost"},
+    {"id": "persist", "name": "Persist", "cc": 22, "min": 0, "max": 1, "type": "boolean", "group": "common"},
+    {"id": "hold_mode", "name": "Hold Function", "cc": 70, "min": 0, "max": 1, "type": "enumeration", "group": "common", "labels": ["Freeze", "Infinite"]},
+    {"id": "exp_enable", "name": "Expression Enable", "cc": 60, "min": 0, "max": 1, "type": "boolean", "group": "common"},
+    {"id": "midi_clock", "name": "MIDI Clock", "cc": 71, "min": 0, "max": 1, "type": "boolean", "group": "common"},
+    {"id": "room_low_end", "name": "Low End", "cc": 61, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["room"]},
+    {"id": "room_size", "name": "Size", "cc": 59, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Studio", "Club"], "machines": ["room"]},
+    {"id": "room_diffusion", "name": "Diffusion", "cc": 58, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["room"]},
+    {"id": "hall_low_end", "name": "Low End", "cc": 39, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["hall"]},
+    {"id": "hall_size", "name": "Size", "cc": 40, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Concert", "Arena"], "machines": ["hall"]},
+    {"id": "hall_mid", "name": "Mid", "cc": 42, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["hall"]},
+    {"id": "plate_low_end", "name": "Low End", "cc": 69, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["plate"]},
+    {"id": "plate_size", "name": "Size", "cc": 68, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Small", "Large"], "machines": ["plate"]},
+    {"id": "spring_low_end", "name": "Low End", "cc": 64, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["spring"]},
+    {"id": "spring_dwell", "name": "Dwell", "cc": 63, "min": 0, "max": 3, "type": "enumeration", "group": "machine_param", "labels": ["Clean", "Combo", "Tube", "Overdrive"], "machines": ["spring"]},
+    {"id": "spring_count", "name": "Springs", "cc": 62, "min": 0, "max": 2, "type": "enumeration", "group": "machine_param", "labels": ["1", "2", "3"], "machines": ["spring"]},
+    {"id": "swell_low_end", "name": "Low End", "cc": 65, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["swell"]},
+    {"id": "swell_rise", "name": "Rise Time", "cc": 66, "min": 0, "max": 22, "type": "enumeration", "group": "machine_param", "labels": ["0.08 s", "0.10 s", "0.12 s", "0.14 s", "0.17 s", "0.20 s", "0.25 s", "0.30 s", "0.35 s", "0.40 s", "0.50 s", "0.60 s", "0.70 s", "0.80 s", "0.90 s", "1.00 s", "1.20 s", "1.40 s", "1.70 s", "2.00 s", "2.50 s", "3.00 s", "4.00 s"], "machines": ["swell"], "interpolation": "linear"},
+    {"id": "swell_mode", "name": "Mode", "cc": 67, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Swell Wet", "Swell Dry"], "machines": ["swell"]},
+    {"id": "bloom_low_end", "name": "Low End", "cc": 31, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["bloom"]},
+    {"id": "bloom_length", "name": "Length", "cc": 32, "min": 0, "max": 17, "type": "continuous", "group": "machine_param", "machines": ["bloom"]},
+    {"id": "bloom_feedback", "name": "Feedback", "cc": 30, "min": 0, "max": 17, "type": "continuous", "group": "machine_param", "machines": ["bloom"]},
+    {"id": "cloud_low_end", "name": "Low End", "cc": 38, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["cloud"]},
+    {"id": "cloud_diffusion", "name": "Diffusion", "cc": 37, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["cloud"]},
+    {"id": "chorale_vowel", "name": "Vowel", "cc": 33, "min": 0, "max": 6, "type": "enumeration", "group": "machine_param", "labels": ["AAHHOO", "AAHH", "AAHHOH", "OH", "OOOHOH", "OOOO", "Random"], "machines": ["chorale"]},
+    {"id": "chorale_resonance", "name": "Resonance", "cc": 34, "min": 0, "max": 2, "type": "enumeration", "group": "machine_param", "labels": ["Mild", "Medium", "High"], "machines": ["chorale"]},
+    {"id": "shimmer_shift1", "name": "Shift 1", "cc": 25, "min": 0, "max": 27, "type": "enumeration", "group": "machine_param", "labels": ["-Octave", "-Major 7th", "-Minor 7th", "-Major 6th", "-Minor 6th", "-Perfect 5th", "-Tritone", "-Perfect 4th", "-Major 3rd", "-Minor 3rd", "-Major 2nd", "-Minor 2nd", "-10 cents", "+10 cents", "+Minor 2nd", "+Major 2nd", "+Minor 3rd", "+Major 3rd", "+Perfect 4th", "+Tritone", "+Perfect 5th", "+Minor 6th", "+Major 6th", "+Minor 7th", "+Major 7th", "+Octave", "+Octave & 5th", "+2 Octaves"], "machines": ["shimmer"]},
+    {"id": "shimmer_shift2", "name": "Shift 2", "cc": 26, "min": 0, "max": 28, "type": "enumeration", "group": "machine_param", "labels": ["Off", "-Octave", "-Major 7th", "-Minor 7th", "-Major 6th", "-Minor 6th", "-Perfect 5th", "-Tritone", "-Perfect 4th", "-Major 3rd", "-Minor 3rd", "-Major 2nd", "-Minor 2nd", "-10 cents", "+10 cents", "+Minor 2nd", "+Major 2nd", "+Minor 3rd", "+Major 3rd", "+Perfect 4th", "+Tritone", "+Perfect 5th", "+Minor 6th", "+Major 6th", "+Minor 7th", "+Major 7th", "+Octave", "+Octave & 5th", "+2 Octaves"], "machines": ["shimmer"]},
+    {"id": "shimmer_amount", "name": "Amount", "cc": 27, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "machines": ["shimmer"]},
+    {"id": "shimmer_mode", "name": "Mode", "cc": 28, "min": 0, "max": 2, "type": "enumeration", "group": "machine_param", "labels": ["Input", "Regen", "Input + Regen"], "machines": ["shimmer"]},
+    {"id": "shimmer_low_end", "name": "Low End", "cc": 24, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["shimmer"]},
+    {"id": "magneto_low_end", "name": "Low End", "cc": 55, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["magneto"]},
+    {"id": "magneto_diffusion", "name": "Diffusion", "cc": 56, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["magneto"]},
+    {"id": "magneto_heads", "name": "Heads", "cc": 57, "min": 0, "max": 2, "type": "enumeration", "group": "machine_param", "labels": ["3", "4", "6"], "machines": ["magneto"]},
+    {"id": "magneto_spacing", "name": "Spacing", "cc": 54, "min": 0, "max": 1, "type": "enumeration", "group": "machine_param", "labels": ["Even", "Uneven"], "machines": ["magneto"]},
+    {"id": "nonlinear_low_end", "name": "Low End", "cc": 44, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["nonlinear"]},
+    {"id": "nonlinear_shape", "name": "Shape", "cc": 46, "min": 0, "max": 5, "type": "enumeration", "group": "machine_param", "labels": ["Swoosh", "Reverse", "Ramp", "Gate", "Gauss", "Bounce"], "machines": ["nonlinear"]},
+    {"id": "nonlinear_diffusion", "name": "Diffusion", "cc": 45, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["nonlinear"]},
+    {"id": "nonlinear_late_decay", "name": "Late Decay", "cc": 47, "min": 0, "max": 17, "type": "continuous", "group": "machine_param", "machines": ["nonlinear"]},
+    {"id": "nonlinear_late_level", "name": "Late Level", "cc": 48, "min": 0, "max": 18, "type": "continuous", "group": "machine_param", "machines": ["nonlinear"]},
+    {"id": "nonlinear_mod_speed", "name": "Mod Speed", "cc": 43, "min": 0, "max": 17, "type": "continuous", "group": "machine_param", "machines": ["nonlinear"]},
+    {"id": "reflections_low_end", "name": "Low End", "cc": 52, "min": 0, "max": 20, "type": "continuous", "group": "machine_param", "machines": ["reflections"]},
+    {"id": "reflections_loc_x", "name": "Location X", "cc": 49, "min": 0, "max": 6, "type": "continuous", "group": "machine_param", "machines": ["reflections"]},
+    {"id": "reflections_loc_y", "name": "Location Y", "cc": 50, "min": 0, "max": 6, "type": "continuous", "group": "machine_param", "machines": ["reflections"]},
+    {"id": "reflections_shape", "name": "Shape", "cc": 51, "min": 0, "max": 2, "type": "enumeration", "group": "machine_param", "labels": ["Square", "Rectangle", "Oblong"], "machines": ["reflections"]},
+    {"id": "bypass", "name": "Engage", "cc": 102, "min": 0, "max": 1, "type": "boolean", "group": "performance", "on": 127, "transient": true, "note": "0 = bypassed, 127 = engaged"},
+    {"id": "hold", "name": "Hold (Freeze / Infinite)", "cc": 97, "min": 0, "max": 1, "type": "boolean", "group": "performance", "on": 127, "transient": true, "note": "Press/Hold switch. CC70 only selects WHICH hold function is used; CC97 activates it."},
+    {"id": "expression", "name": "Expression", "cc": 100, "min": 0, "max": 127, "type": "continuous", "group": "performance", "transient": true}
+  ],
+  "commands": [
+    {"id": "footswitch_a", "name": "Footswitch A", "cc": 80, "gesture": "press", "group": "switch"},
+    {"id": "footswitch_b", "name": "Footswitch B", "cc": 82, "gesture": "press", "group": "switch"},
+    {"id": "footswitch_c", "name": "Footswitch C", "cc": 81, "gesture": "press", "group": "switch"},
+    {"id": "remote_tap", "name": "Remote Tap", "cc": 93, "gesture": "trigger", "group": "switch"},
+    {"id": "value_0", "name": "Value Encoder 0", "cc": 20, "gesture": "trigger", "group": "switch", "value": 0, "note": "Manual documents only the range 0-1; the direction is not documented."},
+    {"id": "value_1", "name": "Value Encoder 1", "cc": 20, "gesture": "trigger", "group": "switch", "value": 1, "note": "Manual documents only the range 0-1; the direction is not documented."}
+  ]
+}
